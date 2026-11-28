@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biela-manivela de la Crux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clase de taller, clara y animada, para exponer en voz alta
+   IDEA: el dibujo del cuaderno de Miguel hecho máquina: cada movimiento con su color
+   PICTURE: el biela-manivela de la Crux acostado, a escala, girando, con sus tres movimientos marcados
+   COLOUR and TYPE: blanco papel, verde muñón y muñequilla, rosado biela, azul pistón, naranja acento; Inter + JetBrains Mono
+   LAYOUT: título corto, el mecanismo grande, lecturas al lado, controles debajo, luego los tres movimientos y las piezas */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#141518);--ink:light-dark(#16181b,#eeece8);--mute:light-dark(#857f76,#9a958d);--line:light-dark(#e4dfd7,#2c2e33);--card:light-dark(#fff,#1c1e22);
+--green:#2fae4e;--greenS:light-dark(#d9f2df,#1d3a25);--pink:#f0598f;--pinkS:light-dark(#fde1ec,#3d1f2b);--blue:#2d6fd6;--blueS:light-dark(#dde8fb,#1b2b45);--org:#f04e1f;--yel:#f2c230}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.mono{font-family:'JetBrains Mono',monospace;letter-spacing:.3px}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.05;margin:6px 0 8px;text-wrap:balance}
+.kick{font:700 12px 'JetBrains Mono',monospace;color:var(--org);text-transform:uppercase;letter-spacing:.8px}
+.lead{color:var(--mute);max-width:62ch;margin:0}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;margin-top:22px}
+.fig{position:relative;background:var(--card);border:1px solid var(--line);align-self:start}
+.fig svg{display:block;width:100%;height:auto}
+.read{display:grid;gap:10px;align-content:start}
+.r{background:var(--card);border:1px solid var(--line);padding:12px 14px}
+.r b{display:block;font-size:30px;font-weight:800;line-height:1;letter-spacing:-.5px}
+.r span{font:500 11.5px 'JetBrains Mono',monospace;color:var(--mute);text-transform:uppercase}
+.ctl{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:16px}
+button{font:700 13px 'JetBrains Mono',monospace;min-height:44px;padding:0 18px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-transform:uppercase}
+button.on{background:var(--org);border-color:var(--org);color:#fff}
+button:focus-visible,input:focus-visible{outline:2px solid var(--org);outline-offset:2px}
+label{display:flex;flex-direction:column;gap:2px;font:500 12px 'JetBrains Mono',monospace;color:var(--mute);text-transform:uppercase;flex:1 1 200px}
+input[type=range]{width:100%;height:44px;accent-color:var(--org)}
+.moves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mv{border-top:4px solid;padding:14px 0 0}
+.mv h3{margin:0 0 4px;font-size:20px}
+.mv p{margin:0;color:var(--mute);font-size:15.5px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px 'JetBrains Mono',monospace;color:var(--mute);text-transform:uppercase}
+td.n{text-align:right;white-space:nowrap;font-family:'JetBrains Mono',monospace}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.note{font-size:13.5px;color:var(--mute);margin-top:12px}
+h2{font-size:clamp(22px,3vw,30px);margin:0 0 14px}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}.read{grid-template-columns:repeat(2,minmax(0,1fr))}.moves{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.fig{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band">
+  <div class="kick">Clase de motor · Yamaha Crux YD110D-4</div>
+  <h1>Los tres movimientos del biela-manivela</h1>
+  <p class="lead">El muñón gira en su eje, la muñequilla da vueltas en círculo y el pistón va y viene en línea recta. La biela une los dos mundos. Medidas de la Crux, a escala.</p>
+
+  <div class="stage">
+    <div class="fig"><svg id="s" viewBox="0 0 900 430" role="img" aria-label="Mecanismo biela-manivela de la Crux animado"></svg></div>
+    <div class="read">
+      <div class="r"><b id="rTh">0°</b><span>Ángulo del cigüeñal</span></div>
+      <div class="r"><b id="rBe" style="color:var(--pink)">0,0°</b><span>Ángulo de la biela</span></div>
+      <div class="r"><b id="rX" style="color:var(--blue)">0,0 mm</b><span>Pistón desde el PMS</span></div>
+      <div class="r"><b id="rV">0,0 m/s</b><span id="rVl">Velocidad del pistón</span></div>
+    </div>
+  </div>
+
+  <div class="ctl">
+    <button id="play" class="on">❚❚ Pausa</button>
+    <button id="pms">PMS</button>
+    <button id="pmi">PMI</button>
+    <label>Ángulo a mano<input id="ang" type="range" min="0" max="359" value="0"></label>
+    <label>Velocidad de la animación<input id="spd" type="range" min="1" max="60" value="12"></label>
+    <label style="flex:0 1 140px">Rastro<button id="trail" class="on" style="min-height:40px">Sí</button></label>
+  </div>
+</section>
+
+<section class="band">
+  <h2>Los tres movimientos</h2>
+  <div class="moves">
+    <div class="mv" style="border-color:var(--green)"><h3>1 · Muñón: gira en su eje</h3><p>Los muñones son las puntas del cigüeñal que se apoyan en las balineras de la bancada del cárter. Giran sobre sí mismos sin moverse de lugar.</p></div>
+    <div class="mv" style="border-color:var(--pink)"><h3>2 · Muñequilla y biela: rotación</h3><p>La muñequilla va a 28,1 mm del eje y traza un círculo. La cabeza de la biela la abraza con un rodamiento de agujas y da vueltas con ella; el pie de la biela solo va y viene. Por eso la biela se inclina: es un movimiento mixto.</p></div>
+    <div class="mv" style="border-color:var(--blue)"><h3>3 · Pistón: línea recta</h3><p>El bulón une el pie de la biela con el pistón. El pistón va y viene 56,2 mm, el doble del radio de la muñequilla, y se detiene un instante en cada punto muerto, cuando la biela queda derechita.</p></div>
+  </div>
+</section>
+
+<section class="band">
+  <h2>Las piezas de la Crux en el dibujo</h2>
+  <table class="stack">
+    <thead><tr><th>Pieza</th><th>Qué hace</th><th>Medida</th><th>Catálogo</th></tr></thead>
+    <tbody>
+      <tr><td><i class="dot" style="background:var(--green)"></i>Muñón</td><td>Eje del cigüeñal, gira en las balineras de la bancada</td><td class="n">—</td><td>Fig. 2</td></tr>
+      <tr><td><i class="dot" style="background:var(--yel)"></i>Volantes del cigüeñal</td><td>Dos discos circulares que llevan la muñequilla y guardan la inercia</td><td class="n">—</td><td>Fig. 2</td></tr>
+      <tr><td><i class="dot" style="background:var(--green)"></i>Muñequilla</td><td>Pasador entre los volantes, a un radio del eje</td><td class="n">r 28,1 mm</td><td>Fig. 2</td></tr>
+      <tr><td><i class="dot" style="background:var(--pink)"></i>Biela</td><td>Una sola pieza, prensada en el cigüeñal armado con rodamiento de agujas</td><td class="n">L 91 mm*</td><td>Fig. 2</td></tr>
+      <tr><td><i class="dot" style="background:var(--blue)"></i>Bulón y 2 seguros</td><td>Unen el pie de la biela con el pistón</td><td class="n">—</td><td>Fig. 2</td></tr>
+      <tr><td><i class="dot" style="background:var(--blue)"></i>Pistón y 3 anillos</td><td>Recibe la explosión y va en línea recta</td><td class="n">Ø 50 mm</td><td>Fig. 2</td></tr>
+      <tr><td><i class="dot" style="background:var(--mute)"></i>Cilindro</td><td>Guía del pistón, con aletas para enfriar</td><td class="n">carrera 56,2 mm</td><td>Fig. 1</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Medidas del manual del propietario BY4-F8199-S0 y piezas del catálogo 1RBY4-600S1. *El largo de la biela es un estimado: no viene en esos documentos. Motor dibujado acostado, como en el cuaderno.</p>
+</section>
+
+<script>
+{
+const R = 28.1, L = 91, BORE = 50, S = 3.1;
+const cx = 190, cy = 215;
+const svg = document.getElementById('s');
+const $ = (id) => document.getElementById(id);
+let th = 0, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, speed = 12, trail = true, last = performance.now();
+if (!playing) $('play').classList.remove('on'), ($('play').textContent = '▶ Seguir');
+const rpm = 1500;
+const pin = (a) => { const r = a * Math.PI / 180; return R * Math.cos(r) + Math.sqrt(L * L - (R * Math.sin(r)) ** 2); };
+const fmt = (v, d = 1) => v.toFixed(d).replace('.', ',');
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const TOPX = cx + (R + L) * S, BOTX = cx + (L - R) * S;
+const fins = Array.from({length: 9}, (_, i) => { const x = BOTX - 60 + i * 34; return `<rect x="${x}" y="${cy - BORE * S / 2 - 34}" width="9" height="26" rx="2" fill="var(--line)"/><rect x="${x}" y="${cy + BORE * S / 2 + 8}" width="9" height="26" rx="2" fill="var(--line)"/>`; }).join('');
+function draw() {
+  const a = th * Math.PI / 180;
+  const mx = cx + R * Math.cos(a) * S, my = cy - R * Math.sin(a) * S;
+  const p = pin(th), px = cx + p * S;
+  const beta = Math.asin(R * Math.sin(a) / L) * 180 / Math.PI;
+  const crown = px + 21 * S, skirtL = px - 26 * S;
+  const h = BORE * S / 2;
+  let g = '';
+  // cylinder with fins and head
+  g += `<rect x="${BOTX - 70}" y="${cy - h - 8}" width="${TOPX + 21 * S - BOTX + 82}" height="8" fill="var(--mute)" opacity=".55"/><rect x="${BOTX - 70}" y="${cy + h}" width="${TOPX + 21 * S - BOTX + 82}" height="8" fill="var(--mute)" opacity=".55"/>${fins}`;
+  g += `<rect x="${TOPX + 21 * S + 12}" y="${cy - h - 40}" width="34" height="${2 * h + 80}" rx="5" fill="var(--line)"/><text x="${TOPX + 21 * S + 29}" y="${cy - h - 48}" text-anchor="middle" class="t">culata</text>`;
+  // pink biela sweep zone (the notebook's pink box)
+  g += `<rect x="${cx + R * S}" y="${cy - R * S}" width="${BOTX - cx - R * S + 30}" height="${2 * R * S}" fill="var(--pinkS)" opacity=".7"/>`;
+  // crank flywheel (yellow web) and muñequilla circle
+  g += `<circle cx="${cx}" cy="${cy}" r="${(R + 17) * S}" fill="var(--yel)" opacity=".22" stroke="var(--yel)" stroke-width="2"/>`;
+  g += `<circle cx="${cx}" cy="${cy}" r="${R * S}" fill="none" stroke="var(--green)" stroke-width="2" stroke-dasharray="6 6"/>`;
+  if (trail) for (let k = 1; k <= 14; k++) { const b = (th - k * 6) * Math.PI / 180; g += `<line x1="${cx}" y1="${cy}" x2="${cx + R * S * Math.cos(b)}" y2="${cy - R * S * Math.sin(b)}" stroke="var(--green)" stroke-width="3" opacity="${(0.32 - k * 0.02).toFixed(2)}"/>`; }
+  g += `<line x1="${cx}" y1="${cy}" x2="${mx}" y2="${my}" stroke="var(--green)" stroke-width="10" stroke-linecap="round"/>`;
+  // piston
+  g += `<rect x="${skirtL}" y="${cy - h + 2}" width="${crown - skirtL}" height="${2 * h - 4}" rx="6" fill="var(--blueS)" stroke="var(--blue)" stroke-width="2.5"/>`;
+  for (let k = 0; k < 3; k++) g += `<line x1="${crown - 10 - k * 11}" x2="${crown - 10 - k * 11}" y1="${cy - h + 2}" y2="${cy + h - 2}" stroke="var(--blue)" stroke-width="${k === 2 ? 4 : 2.5}"/>`;
+  // biela
+  const ang = Math.atan2(cy - my, px - mx);
+  const len = Math.hypot(px - mx, cy - my);
+  g += `<g transform="translate(${mx} ${my}) rotate(${ang * 180 / Math.PI})"><path d="M0 -24 L${len} -13 L${len} 13 L0 24 Z" fill="var(--pink)" opacity=".9"/><circle r="28" fill="var(--pink)"/><circle cx="${len}" r="17" fill="var(--pink)"/><circle r="14" fill="var(--card)" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 3"/></g>`;
+  // bulón, muñón, muñequilla
+  g += `<circle cx="${px}" cy="${cy}" r="9" fill="var(--card)" stroke="var(--blue)" stroke-width="3"/>`;
+  g += `<circle cx="${cx}" cy="${cy}" r="17" fill="var(--green)"/><circle cx="${cx}" cy="${cy}" r="6" fill="var(--card)"/>`;
+  g += `<circle cx="${mx}" cy="${my}" r="10" fill="var(--card)" stroke="var(--green)" stroke-width="4"/>`;
+  // stroke dimension and dead centres
+  const dy = cy + h + 58;
+  g += `<line x1="${BOTX}" x2="${TOPX}" y1="${dy}" y2="${dy}" stroke="var(--blue)" stroke-width="1.5"/><line x1="${BOTX}" x2="${BOTX}" y1="${dy - 7}" y2="${dy + 7}" stroke="var(--blue)" stroke-width="1.5"/><line x1="${TOPX}" x2="${TOPX}" y1="${dy - 7}" y2="${dy + 7}" stroke="var(--blue)" stroke-width="1.5"/>`;
+  g += `<circle cx="${px}" cy="${dy}" r="6" fill="var(--blue)"/><text x="${(BOTX + TOPX) / 2}" y="${dy + 22}" text-anchor="middle" class="t b">carrera 56,2 mm</text><text x="${BOTX}" y="${dy - 12}" text-anchor="middle" class="t">PMI</text><text x="${TOPX}" y="${dy - 12}" text-anchor="middle" class="t">PMS</text>`;
+  // labels
+  const lab = (x, y, tx, ty, t, c) => `<line x1="${x}" y1="${y}" x2="${tx}" y2="${ty + 4}" stroke="${c}" stroke-width="1.3"/><circle cx="${x}" cy="${y}" r="3" fill="${c}"/><text x="${tx}" y="${ty}" class="t l" fill="${c}" text-anchor="${tx < 120 ? 'start' : tx < x ? 'end' : 'start'}">${t}</text>`;
+  g += lab(cx, cy, 22, 40, 'Muñón', css('--green'));
+  g += lab(mx, my, mx < cx ? 22 : 300, my < cy ? 40 : 410, 'Muñequilla', css('--green'));
+  g += lab(cx - (R + 17) * S * 0.7, cy + (R + 17) * S * 0.7, 22, 410, 'Volante del cigüeñal', '#b48d10');
+  g += lab((mx + px) / 2, (my + cy) / 2, 430, 40, 'Biela', css('--pink'));
+  g += lab(px, cy, px - 10, 120, 'Bulón', css('--blue'));
+  g += lab(crown - 30, cy - h + 6, 700, 40, 'Pistón', css('--blue'));
+  // biela angle arc at the bulón
+  if (Math.abs(beta) > 0.5) { const rr = 46, s = Math.sign(beta); g += `<path d="M${px - rr} ${cy} A${rr} ${rr} 0 0 ${s > 0 ? 1 : 0} ${px - rr * Math.cos(beta * Math.PI / 180)} ${cy - rr * Math.sin(beta * Math.PI / 180)}" fill="none" stroke="var(--org)" stroke-width="2"/><text x="${px - rr - 6}" y="${cy - s * 14 + 4}" text-anchor="end" class="t b" fill="var(--org)">β ${fmt(Math.abs(beta))}°</text>`; }
+  svg.innerHTML = `<style>.t{font:500 13px 'JetBrains Mono',monospace;fill:var(--mute)}.l{font-weight:700;font-size:15px}.b{font-weight:700}</style>` + g;
+  // readouts
+  const x = (R + L) - p;
+  const v = (pin(th + 0.5) - pin(th - 0.5)) * rpm * 6 / 1000;
+  $('rTh').textContent = `${Math.round(th)}°`;
+  $('rBe').textContent = `${fmt(Math.abs(beta))}°`;
+  $('rX').textContent = `${fmt(x)} mm`;
+  $('rV').textContent = `${fmt(Math.abs(v))} m/s`;
+  $('rVl').textContent = Math.abs(v) < 0.05 ? 'Detenido: punto muerto' : v > 0 ? 'Pistón sube · a 1500 rpm' : 'Pistón baja · a 1500 rpm';
+  $('ang').value = Math.round(th) % 360;
+}
+function loop(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (playing) { th = (th + speed * 6 * dt) % 360; draw(); }
+  requestAnimationFrame(loop);
+}
+$('play').onclick = () => { playing = !playing; $('play').classList.toggle('on', playing); $('play').textContent = playing ? '❚❚ Pausa' : '▶ Seguir'; };
+const stopAt = (a) => { playing = false; $('play').classList.remove('on'); $('play').textContent = '▶ Seguir'; th = a; draw(); };
+$('pms').onclick = () => stopAt(0);
+$('pmi').onclick = () => stopAt(180);
+$('ang').oninput = (e) => stopAt(+e.target.value);
+$('spd').oninput = (e) => (speed = +e.target.value);
+$('trail').onclick = () => { trail = !trail; $('trail').classList.toggle('on', trail); $('trail').textContent = trail ? 'Sí' : 'No'; draw(); };
+draw();
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
