@@ -1,0 +1,17 @@
+{
+  "name": "crux-simulador",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simulador 3D interactivo del motor Yamaha Crux YD110D-4 que se puede desarmar. Construido sobre Teardown.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node sims/build.mjs crux-live"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "esbuild": "0.28.1",
+    "three": "0.186.1"
+  }
+}
